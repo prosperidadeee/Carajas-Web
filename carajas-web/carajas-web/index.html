@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo-redondo.png">
+<title>Carajás Web</title>
+<meta name="description" content="A Carajás Web cria sites, lojas virtuais e páginas de vendas para a sua empresa. Fale direto pelo WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: cabeçalho branco com o logo, hero azul-marinho com anéis que repetem o desenho do logo, serviços em lista corrida com título fixo ao lado, faixa azul-clara de etapas, faixa laranja de contato e rodapé marinho. Visual único, claro, seguindo o logo. */
+:root {
+  color-scheme: light;
+  --navy: #0b2a4a;
+  --blue: #1479d9;
+  --sky: #eaf3fc;
+  --orange: #f58a1f;
+  --white: #ffffff;
+  --ink: #14263a;
+  --muted: #4d6076;
+  --line: #d6e2ef;
+  --font-display: "Montserrat", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.12; text-wrap: balance; }
+.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; flex-wrap: wrap; }
+.logo { border-radius: 50%; display: block; }
+.logo-h { height: 46px; width: auto; display: block; }
+nav { display: flex; align-items: center; gap: 24px; font-weight: 600; font-size: 15px; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--navy); }
+nav a:hover { color: var(--blue); }
+.btn { display: inline-block; background: var(--orange); color: var(--navy); font-family: var(--font-display); font-weight: 800; font-size: 15px; text-decoration: none; padding: 14px 26px; border-radius: 999px; border: 2px solid var(--orange); }
+.btn:hover, .btn:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 5px var(--navy); }
+.btn.contorno { background: transparent; color: var(--white); border-color: var(--white); }
+.btn.marinho { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.hero { background: var(--navy); color: var(--white); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-block: 76px; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 62px); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero p { font-size: 19px; color: #c9d9ea; max-width: 46ch; margin: 20px 0 30px; }
+.acoes { display: flex; gap: 14px; flex-wrap: wrap; }
+.palco { position: relative; width: min(100%, 380px); aspect-ratio: 1; justify-self: center; }
+.palco .logo { width: 100%; height: 100%; box-shadow: 0 18px 50px rgba(0,0,0,.35); background: var(--white); }
+.servicos .wrap { display: grid; grid-template-columns: .8fr 1.6fr; gap: 56px; padding-block: 84px; align-items: start; }
+.servicos h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; color: var(--navy); position: sticky; top: 90px; }
+.servicos h2::after { content: ""; display: block; width: 56px; height: 6px; background: var(--orange); margin-top: 16px; border-radius: 3px; }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { padding-block: 22px; border-bottom: 1px solid var(--line); min-width: 0; }
+.lista li:first-child { padding-top: 0; }
+.lista h3 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+.lista p { margin: 0; color: var(--muted); }
+.etapas { background: var(--sky); }
+.etapas .wrap { padding-block: 72px; }
+.etapas h2 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 800; color: var(--navy); margin-bottom: 30px; }
+.passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 36px; margin: 0; padding: 0; list-style: none; }
+.passos li { position: relative; padding-left: 30px; min-width: 0; }
+.passos li::before { content: ""; position: absolute; left: 0; top: .55em; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px var(--white); }
+.passos b { color: var(--navy); font-family: var(--font-display); display: block; font-size: 19px; }
+.faixa { background: var(--orange); color: var(--navy); }
+.faixa .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 52px; flex-wrap: wrap; }
+.faixa h2 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; }
+.faixa p { margin: 8px 0 0; font-weight: 600; }
+footer { background: var(--navy); color: #c9d9ea; }
+footer .wrap { display: flex; align-items: center; gap: 28px; padding-block: 36px; flex-wrap: wrap; }
+footer .logo { width: 88px; height: 88px; }
+footer .contatos { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer small { margin-left: auto; opacity: .7; }
+.zap { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+.zap svg { width: 32px; height: 32px; fill: #fff; }
+.zap:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 44px 56px; gap: 44px; }
+  .palco { width: min(72%, 280px); }
+  .servicos .wrap { grid-template-columns: 1fr; gap: 28px; padding-block: 52px; }
+  .servicos h2 { position: static; }
+  footer small { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Carajás Web, início"><img class="logo-h" src="logo-horizontal.png" alt="Carajás Web"></a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-trabalhamos">Como trabalhamos</a>
+      <a class="btn" href="https://wa.me/5524988881090">Chamar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Criamos o <em>site</em> da sua empresa.</h1>
+        <p>Site profissional, loja virtual e página de vendas. Você fala direto com a gente pelo WhatsApp, sem enrolação.</p>
+        <div class="acoes">
+          <a class="btn" href="https://wa.me/5524988881090">Pedir orçamento</a>
+          <a class="btn contorno" href="#servicos">Ver o que fazemos</a>
+        </div>
+      </div>
+      <div class="palco" aria-hidden="true">
+        <img class="logo" src="logo-redondo.png" alt="Logo da Carajás Web">
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <h2>O que fazemos</h2>
+      <ul class="lista">
+        <li><h3>Site para a sua empresa</h3><p>Mostre quem você é, o que vende e como o cliente fala com você, em um site bonito e rápido.</p></li>
+        <li><h3>Loja virtual</h3><p>Venda pela internet com produtos, carrinho e formas de pagamento.</p></li>
+        <li><h3>Página de vendas</h3><p>Uma página direta para quem vem de um anúncio ou de uma indicação e já quer comprar.</p></li>
+        <li><h3>Apareça no Google</h3><p>Ajustes para o seu site e o seu negócio serem encontrados quando alguém pesquisar.</p></li>
+        <li><h3>Site antigo? A gente refaz</h3><p>Renovamos o visual, deixamos o site rápido e funcionando bem no celular.</p></li>
+        <li><h3>Suporte depois de publicar</h3><p>Precisa trocar um texto, uma foto ou um preço? Chama a gente.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="etapas" id="como-trabalhamos">
+    <div class="wrap">
+      <h2>Como trabalhamos</h2>
+      <ul class="passos">
+        <li><b>Você conta o que precisa</b>Uma conversa rápida pelo WhatsApp.</li>
+        <li><b>Mandamos a proposta</b>Com prazo e valor, antes de você decidir.</li>
+        <li><b>Criamos o site</b>Você acompanha e pede os ajustes que quiser.</li>
+        <li><b>Publicamos</b>O site vai ao ar e continuamos por perto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="wrap">
+      <div>
+        <h2>Vamos fazer o seu site?</h2>
+        <p>A primeira conversa é sem compromisso.</p>
+      </div>
+      <a class="btn marinho" href="https://wa.me/5524988881090">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo-redondo.png" alt="Carajás Web" width="88" height="88">
+    <div class="contatos">
+      <span>WhatsApp: <a href="https://wa.me/5524988881090">(24) 98888-1090</a></span>
+      <span>Instagram: <a href="https://www.instagram.com/carajaswebb__/">@carajaswebb__</a></span>
+    </div>
+    <small>© 2026 Carajás Web</small>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5524988881090" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.8 6.3L4 28l7-1.8c1.7.9 3.6 1.400 5.600 1.400 6.600 0 12-5.300 12-11.900S22.600 3 16 3zm0 21.700c-1.800 0-3.500-.5-5-1.400l-.4-.2-4 1 1.100-3.900-.3-.4a9.600 9.600 0 0 1-1.500-5.100C5.900 9.600 10.400 5.300 16 5.300s10.100 4.300 10.100 9.600S21.600 24.700 16 24.700zm5.500-7.200c-.3-.1-1.800-.9-2.100-1s-.5-.1-.7.100c-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.400 4.700 2 .8 2.800.9 3.800.7.600-.1 1.800-.7 2.100-1.500.3-.7.300-1.300.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+</body>
+</html>
